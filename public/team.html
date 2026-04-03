@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Meet the Team - BB84 Simulator</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <link rel="stylesheet" href="./src/index.css" />
+    
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        /* Container */
+        .container {
+            position: relative;
+            z-index: 10;
+            max-width: 1400px;
+            margin: 0 auto;
+            padding: 4rem 2rem;
+        }
+
+        /* Back Button */
+        .back-button {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.75rem 1.5rem;
+            background: rgba(15, 23, 42, 0.5);
+            backdrop-filter: blur(4px);
+            border: 1px solid rgba(51, 65, 85, 0.5);
+            color: #f8fafc;
+            text-decoration: none;
+            border-radius: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s ease;
+            margin-bottom: 2rem;
+        }
+
+        .back-button:hover {
+            background: rgba(30, 41, 59, 0.8);
+            border-color: #6366f1;
+        }
+
+        /* Header Section */
+        .header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+
+        .badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.5rem 1.25rem;
+            background: rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.2);
+            border-radius: 9999px;
+            color: #818cf8;
+            font-size: 0.875rem;
+            margin-bottom: 1.5rem;
+        }
+
+        h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            background: linear-gradient(to right, #22d3ee, #c084fc);
+            -webkit-background-clip: text;
+            background-clip: text;
+            -webkit-text-fill-color: transparent;
+            margin-bottom: 1.5rem;
+            line-height: 1.2;
+        }
+
+        .subtitle {
+            font-size: 1.125rem;
+            color: #94a3b8;
+            max-width: 800px;
+            margin: 0 auto;
+            line-height: 1.8;
+        }
+
+        .subtitle strong {
+            color: #c084fc;
+        }
+
+        /* Team Grid */
+        .team-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: 2rem;
+            margin-bottom: 5rem;
+        }
+
+        .team-card {
+            background: rgba(15, 23, 42, 0.6);
+            backdrop-filter: blur(8px);
+            border: 1px solid rgba(30, 41, 59, 0.8);
+            border-radius: 0.75rem;
+            padding: 2rem;
+            transition: all 0.3s ease;
+        }
+
+        .team-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.5);
+        }
+
+        .team-card.primary { border-color: rgba(99, 102, 241, 0.3); }
+        .team-card.primary:hover { border-color: rgba(99, 102, 241, 0.5); box-shadow: 0 10px 30px rgba(99, 102, 241, 0.15); }
+        
+        .team-card.accent { border-color: rgba(192, 132, 252, 0.3); }
+        .team-card.accent:hover { border-color: rgba(192, 132, 252, 0.5); box-shadow: 0 10px 30px rgba(192, 132, 252, 0.15); }
+        
+        .team-card.secondary { border-color: rgba(34, 211, 238, 0.3); }
+        .team-card.secondary:hover { border-color: rgba(34, 211, 238, 0.5); box-shadow: 0 10px 30px rgba(34, 211, 238, 0.15); }
+        
+        .team-card.success { border-color: rgba(52, 211, 153, 0.3); }
+        .team-card.success:hover { border-color: rgba(52, 211, 153, 0.5); box-shadow: 0 10px 30px rgba(52, 211, 153, 0.15); }
+
+        /* Replacing Photo with Emoji Placeholder */
+        .photo-placeholder {
+            width: 80px;
+            height: 80px;
+            background: rgba(15, 23, 42, 0.8);
+            border-radius: 50%;
+            margin: 0 0 1.5rem 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2.5rem;
+            border: 2px solid;
+            transition: transform 0.3s ease;
+        }
+
+        .primary .photo-placeholder { border-color: #818cf8; background: rgba(99, 102, 241, 0.1); }
+        .accent .photo-placeholder { border-color: #c084fc; background: rgba(192, 132, 252, 0.1); }
+        .secondary .photo-placeholder { border-color: #22d3ee; background: rgba(34, 211, 238, 0.1); }
+        .success .photo-placeholder { border-color: #34d399; background: rgba(52, 211, 153, 0.1); }
+
+        .card-header {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+
+        .member-name {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.25rem;
+        }
+
+        .member-role {
+            font-size: 0.875rem;
+            font-weight: 600;
+            color: #e2e8f0;
+        }
+
+        .primary .member-role { color: #818cf8; }
+        .accent .member-role { color: #c084fc; }
+        .secondary .member-role { color: #22d3ee; }
+        .success .member-role { color: #34d399; }
+
+        .member-description {
+            color: #94a3b8;
+            font-size: 0.875rem;
+            line-height: 1.6;
+        }
+
+        /* Page Footer */
+        .page-footer {
+            background: rgba(2, 6, 23, 0.8);
+            backdrop-filter: blur(12px);
+            border-top: 1px solid rgba(30, 41, 59, 0.5);
+            padding: 2rem 0;
+            margin-top: 4rem;
+            position: relative;
+            z-index: 10;
+        }
+
+        .page-footer-content {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .footer-text {
+            font-size: 0.875rem;
+            color: #64748b;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .container { padding: 2rem 1rem; }
+            h1 { font-size: 2.5rem; }
+            .team-grid { grid-template-columns: 1fr; gap: 1.5rem; }
+        }
+    </style>
+</head>
+
+<body class="quantum-bg text-slate-200 antialiased min-h-screen relative overflow-x-hidden flex flex-col items-center py-16 px-4">
+    <div class="starfield"></div>
+
+    <div class="container">
+        <a href="/" class="back-button" target="_self">
+            <span>←</span> Back to Simulator
+        </a>
+
+        <div class="header">
+            <div class="badge">
+                <span>👥</span>
+                <span>VIT Engineering Physics Project</span>
+            </div>
+
+            <h1>Meet Our Team</h1>
+
+            <p class="subtitle">
+                This Quantum Key Distribution project is part of the 
+                <strong>VIT University Curriculum</strong> 
+                for the Engineering Physics program. Our dedicated team has worked 
+                collaboratively across multiple domains to bring this innovative 
+                project to life.
+            </p>
+        </div>
+
+        <div class="team-grid">
+            
+            <div class="team-card primary">
+                <div class="photo-placeholder">👨‍💻</div>
+                <div class="card-header">
+                    <div>
+                        <div class="member-name">U Naren</div>
+                        <div class="member-role">Quantum Logic & Algorithm Lead</div>
+                    </div>
+                </div>
+                <p class="member-description">
+                    Engineered the core BB84 algorithms, randomized basis selection, and the mathematical logic for Eve's interception disturbances.
+                </p>
+            </div>
+
+            <div class="team-card accent">
+                <div class="photo-placeholder">🌌</div>
+                <div class="card-header">
+                    <div>
+                        <div class="member-name">Aakash Varunraj</div>
+                        <div class="member-role">3D Visualization Engineer</div>
+                    </div>
+                </div>
+                <p class="member-description">
+                    Developed the WebGL 3D physics engine, animating the photon transmission, polarization states, and spatial environments.
+                </p>
+            </div>
+
+            <div class="team-card secondary">
+                <div class="photo-placeholder">🎨</div>
+                <div class="card-header">
+                    <div>
+                        <div class="member-name">Akshyan</div>
+                        <div class="member-role">Frontend UI/UX Developer</div>
+                    </div>
+                </div>
+                <p class="member-description">
+                    Designed the React architecture, dark-mode styling, responsive layouts, and interactive user controls for the simulation stage.
+                </p>
+            </div>
+
+            <div class="team-card success">
+                <div class="photo-placeholder">📊</div>
+                <div class="card-header">
+                    <div>
+                        <div class="member-name">Pragatish</div>
+                        <div class="member-role">Data Analytics Engineer</div>
+                    </div>
+                </div>
+                <p class="member-description">
+                    Built the real-time analytics dashboard, calculating the Quantum Bit Error Rate (QBER), efficiency metrics, and CSV data export.
+                </p>
+            </div>
+
+            <div class="team-card primary">
+                <div class="photo-placeholder">📚</div>
+                <div class="card-header">
+                    <div>
+                        <div class="member-name">Jeeval MJS</div>
+                        <div class="member-role">Educational Content Lead</div>
+                    </div>
+                </div>
+                <p class="member-description">
+                    Authored the theoretical breakdowns, bridging complex quantum mechanics principles with intuitive, user-facing explanations.
+                </p>
+            </div>
+
+            <div class="team-card accent">
+                <div class="photo-placeholder">🛡️</div>
+                <div class="card-header">
+                    <div>
+                        <div class="member-name">Niranjan</div>
+                        <div class="member-role">QA Tester & Integration Manager</div>
+                    </div>
+                </div>
+                <p class="member-description">
+                    Managed code repositories, handled component integration testing, and ensured the simulation logic perfectly matched actual physics rules.
+                </p>
+            </div>
+            
+        </div>
+    </div>
+
+    <footer class="page-footer w-full">
+        <div class="container" style="padding: 1rem;">
+            <div class="page-footer-content">
+                <p class="footer-text text-center">© 2026 BB84 Quantum Key Distribution. </p>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
